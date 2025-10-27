@@ -6,6 +6,7 @@ def cargar_tasas(ruta):
     """Lee un archivo json y retorna un objeto"""
     with open(ruta, "r") as archivo:
         return json.load(archivo)
+    
 def convertir(precio_usd, moneda_destino, tasas):
     """Convierte el valor a otra moneda"""
     #obtiene la taza de cambio de USD a moneda_destino
@@ -14,6 +15,7 @@ def convertir(precio_usd, moneda_destino, tasas):
     if not tasa:
         raise ValueError("Moneda no soportada")
     return precio_usd * tasa
+
 def registrar_transaccion(producto, precio_convertido, moneda, ruta_log):
     """Escribe una nueva linea en el archivo de registro"""
     with open(ruta_log, "a") as archivo:
@@ -27,10 +29,11 @@ def actualizar_tasas(ruta):
     with open(ruta, "r+") as archivo:
         tasas = json.load(archivo)
         for moneda in tasas["USD"]:
-            tasas["USD"][moneda] *= 0.98 + (0.04 * random.random())
+            tasas["USD"][moneda] = round(tasas["USD"] [moneda] * (0.98 + (0.04 * random.random())), 2)
         tasas["actualizacion"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         archivo.seek(0)
         json.dump(tasas, archivo, indent=2)
+        archivo.truncate()
 
 # Ejemplo de uso
 if __name__ == "__main__":
